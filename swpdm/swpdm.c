@@ -319,7 +319,7 @@ static int cic_hw(snd_pcm_ioplug_t *io, snd_pcm_hw_params_t *params) {
 		SNDERR("max frequency can't exceed 4.8MHz\n");
 		return -EINVAL;
 	}
-	cic->bit_reverse = false;
+	cic->bit_reverse = true;
 	err = snd_pcm_hw_params_test_format(cic->slave, cic->slave_params, SND_PCM_FORMAT_DSD_U32_LE);
 	if (err < 0) {
 		err = snd_pcm_hw_params_test_format(cic->slave, cic->slave_params, SND_PCM_FORMAT_DSD_U32_BE);
@@ -328,7 +328,7 @@ static int cic_hw(snd_pcm_ioplug_t *io, snd_pcm_hw_params_t *params) {
 			return -EINVAL;
 		} else {
 			format = SND_PCM_FORMAT_DSD_U32_BE;
-			cic->bit_reverse = true;
+			cic->bit_reverse = false;
 		}
 	} else {
 		format = SND_PCM_FORMAT_DSD_U32_LE;
