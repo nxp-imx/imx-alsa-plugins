@@ -2,13 +2,13 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2025-08-24T08:06:57Z",
+    "created": "2025-11-12T06:53:31Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.20"
   },
-  "name": "imx-alsa-plugins-LF_6.12.34_2.1.0",
+  "name": "imx-alsa-plugins-LF_6.12.49_2.2.0",
   "dataLicense": "CC0-1.0",
   "hasExtractedLicensingInfos": [
     {
@@ -17,35 +17,23 @@
       "name": "Autoconf generic exception"
     }
   ],
-  "documentNamespace": "https://nxp.com/spdx/4f2a7024-a4c9-4f3f-bd24-b5da756cc405",
+  "documentNamespace": "https://nxp.com/spdx/e60916c0-1687-45b4-877d-6c66e525ca3c",
   "packages": [
-    {
-      "SPDXID": "SPDXRef-package-4f2a7024-a4c9-4f3f-bd24-b5da756cc405",
-      "name": "imx-alsa-plugins",
-      "versionInfo": "LF_6.12.34_2.1.0",
-      "licenseConcluded": "(GPL-2.0-only)",
-      "licenseDeclared": "(GPL-2.0-only)",
-      "downloadLocation": "https://github.com/nxp-imx/imx-alsa-plugins -b lf-6.12.34-2.1.0",
-      "originator": "Organization: NXP",
-      "supplier": "NOASSERTION",
-      "externalRefs": [],
-      "filesAnalyzed": false
-    },
     {
       "SPDXID": "SPDXRef-package-64e5992a-fa14-42ea-84bc-39bc7074af7a",
       "name": "Advanced Linux Sound Architecture (ALSA)",
       "versionInfo": "v1.2.9",
       "licenseConcluded": "GPL-2.0-or-later",
-      "licenseDeclared": "(LGPL-2.1-or-later AND GPL-2.0-or-later)",
+      "licenseDeclared": "(GPL-2.0-or-later AND LGPL-2.1-or-later)",
       "homepage": "https://www.alsa-project.org/wiki/Main_Page",
       "downloadLocation": "NOASSERTION",
       "originator": "Organization: alsa-project",
       "supplier": "NOASSERTION",
       "externalRefs": [
         {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:github/alsa-project/alsa-lib@v1.2.9",
-          "referenceType": "purl"
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:alsa-project:alsa-lib:1.2.9:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
         },
         {
           "referenceCategory": "OTHER",
@@ -54,53 +42,40 @@
         },
         {
           "referenceCategory": "SECURITY",
-          "referenceLocator": "cpe:2.3:a:alsa-project:alsa-lib:1.2.9:*:*:*:*:*:*:*",
+          "referenceLocator": "cpe:2.3:a:alsa-project:alsa:1.2.9:*:*:*:*:*:*:*",
           "referenceType": "cpe23Type"
         },
         {
-          "referenceCategory": "SECURITY",
-          "referenceLocator": "cpe:2.3:a:alsa-project:alsa:1.2.9:*:*:*:*:*:*:*",
-          "referenceType": "cpe23Type"
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/alsa-project/alsa-lib@v1.2.9",
+          "referenceType": "purl"
         }
       ],
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-e76e1b28-7185-4391-8a5e-641ac9473250",
-      "name": "GNU Autoconf",
-      "versionInfo": "v2.72e",
-      "licenseConcluded": "LicenseRef-a70ea3b5-33c0-493f-8711-7be8ff4c9e17",
-      "licenseDeclared": "GPL-3.0-or-later",
-      "homepage": "http://www.gnu.org/software/autoconf/",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: gnu",
+      "SPDXID": "SPDXRef-package-e60916c0-1687-45b4-877d-6c66e525ca3c",
+      "name": "imx-alsa-plugins",
+      "versionInfo": "LF_6.12.49_2.2.0",
+      "licenseConcluded": "(GPL-2.0-only)",
+      "licenseDeclared": "(GPL-2.0-only)",
+      "downloadLocation": "https://github.com/nxp-imx/imx-alsa-plugins -b lf-6.12.49-2.2.0",
+      "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "678fcc5e-3817-4a21-b246-0a61d2d3b378",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        }
-      ],
+      "externalRefs": [],
       "filesAnalyzed": false
     }
   ],
   "relationships": [
     {
-      "spdxElementId": "SPDXRef-DOCUMENT",
-      "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-4f2a7024-a4c9-4f3f-bd24-b5da756cc405"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-4f2a7024-a4c9-4f3f-bd24-b5da756cc405",
+      "spdxElementId": "SPDXRef-package-e60916c0-1687-45b4-877d-6c66e525ca3c",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-package-64e5992a-fa14-42ea-84bc-39bc7074af7a"
     },
     {
-      "spdxElementId": "SPDXRef-package-4f2a7024-a4c9-4f3f-bd24-b5da756cc405",
-      "relationshipType": "OTHER",
-      "relatedSpdxElement": "SPDXRef-package-e76e1b28-7185-4391-8a5e-641ac9473250",
-      "comment": "Separate Work"
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-e60916c0-1687-45b4-877d-6c66e525ca3c"
     }
   ]
 }
