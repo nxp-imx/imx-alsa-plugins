@@ -1,4 +1,4 @@
-SUBDIRS = asrc swpdm doc
+SUBDIRS = asrc swpdm doc dcfilter
 
 EXTRA_DIST = gitcompile version COPYING.GPL m4/attributes.m4
 AUTOMAKE_OPTIONS = foreign

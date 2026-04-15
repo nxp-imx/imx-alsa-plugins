@@ -78,6 +78,7 @@ AC_OUTPUT([
 	asrc/Makefile
 	swpdm/Makefile
 	doc/Makefile
+	dcfilter/Makefile
 ])
 
 dnl Show the build conditions
