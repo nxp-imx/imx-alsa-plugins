@@ -413,6 +413,10 @@ static int constrains(snd_pcm_ioplug_t *io)
 		1, 2, 4, 8
 	};
 
+	static unsigned int period_bytes[] = {
+		512, 1024, 2048, 4096, 8192
+	};
+
 	err = snd_pcm_ioplug_set_param_list(io, SND_PCM_IOPLUG_HW_ACCESS, ARRAY_SIZE(accesses), accesses);
 	if (err < 0) {
 		SNDERR("ioplug cannot set hw access mode");
@@ -464,7 +468,7 @@ static int constrains(snd_pcm_ioplug_t *io)
 		return err;
 	}
 
-	err = snd_pcm_ioplug_set_param_minmax(io, SND_PCM_IOPLUG_HW_PERIOD_BYTES, 192, 8192);
+	err = snd_pcm_ioplug_set_param_list(io, SND_PCM_IOPLUG_HW_PERIOD_BYTES, ARRAY_SIZE(period_bytes), period_bytes);
 	if (err < 0) {
 		SNDERR("ioplug cannot set hw period bytes");
 		return err;
