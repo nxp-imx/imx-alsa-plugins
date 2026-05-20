@@ -504,7 +504,7 @@ static int constrains(snd_pcm_ioplug_t *io) {
 	};
 
 	static unsigned int period_bytes[] = {
-		192, 384, 768, 1536
+		192, 384, 768
 	};
 
 	err = snd_pcm_ioplug_set_param_list(io, SND_PCM_IOPLUG_HW_ACCESS, ARRAY_SIZE(accesses), accesses);
