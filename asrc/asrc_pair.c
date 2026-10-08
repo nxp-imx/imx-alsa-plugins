@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include <unistd.h>
 #include <string.h>
+#include <limits.h>
 #include <sys/mman.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -294,6 +295,11 @@ static void linear_pad_s16(asrc_pair *pair, int16_t *samples, int frames)
 	int32_t step = LINEAR_PITCH * (src_frames - 1) / (dst_frames - 1);
 
 	src = (int16_t *) malloc((dst_frames << 1) * ch);
+	/* CWE-787: bail out if allocation fails to avoid a NULL-pointer memcpy */
+	if (src == NULL) {
+		fprintf(stderr, "%s: malloc failed\n", __func__);
+		return;
+	}
 
 	/* first, copy samples to src buffer */
 	memcpy(src, samples, (src_frames << 1) * ch);
@@ -388,7 +394,9 @@ void asrc_pair_convert_s16(asrc_pair *pair, const int16_t *src, unsigned int src
 		frames = (dst_left >> 1) / pair->channels;
 		/* we use LINEAR_RATE * N frames to generate (LINEAR_RATE+1)*N frames */
 		samples = (int16_t *)d - frames * LINEAR_RATE * pair->channels;
-		if (frames > 0 && samples >= dst)
+		/* CWE-190: also reject frame counts that would overflow the int
+		 * arithmetic in linear_pad_s16() (frames * (LINEAR_RATE + 1)). */
+		if (frames > 0 && frames <= (INT_MAX / (LINEAR_RATE + 1)) && samples >= dst)
 		{
 			/* try insert samples by linear alg */
 			linear_pad_s16(pair, samples, frames);
