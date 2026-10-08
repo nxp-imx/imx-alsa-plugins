@@ -31,6 +31,8 @@
 #include "asrc_pair.h"
 
 #define DMA_MAX_BYTES   (32768)
+/* size of the mmap'd ASRC DMA input/output buffers (set by driver) */
+#define ASRC_DMA_BUF_SIZE   (512 * 1024)
 
 #define LINEAR_RATE         (20)
 #define LINEAR_PITCH_BITS   (16)
@@ -161,7 +163,7 @@ asrc_pair *asrc_pair_create(unsigned int channels, ssize_t in_period_frames,
 
 	asrc_task->status.seqno = asrc_task->task.seqno;
 	asrc_task->bufin_start = mmap(NULL,
-				 512 * 1024, /* set by the driver */
+				 ASRC_DMA_BUF_SIZE,
 				 PROT_READ | PROT_WRITE,
 				 MAP_SHARED,
 				 asrc_task->task.input_fd,
@@ -171,7 +173,7 @@ asrc_pair *asrc_pair_create(unsigned int channels, ssize_t in_period_frames,
 		goto map_err;
 	}
 	asrc_task->bufout_start = mmap(NULL,
-				  512 * 1024, /* set by the driver */
+				  ASRC_DMA_BUF_SIZE,
 				  PROT_READ | PROT_WRITE,
 				  MAP_SHARED,
 				  asrc_task->task.output_fd,
@@ -361,13 +363,23 @@ void asrc_pair_convert_s16(asrc_pair *pair, const int16_t *src, unsigned int src
 		s += in_len;
 		src_left -= in_len;
 
-		if (dst_left < asrc_task->status.output_size) {
+		/* CWE-125: the driver-reported output_size and the
+		 * caller-driven dst_left must never exceed the size of the mmap'd
+		 * output buffer, otherwise the memcpy reads past the mapping. */
+		unsigned int copy_size = asrc_task->status.output_size;
+		if (copy_size > ASRC_DMA_BUF_SIZE) {
+			fprintf(stderr, "%s: output_size %u exceeds DMA buffer %u, clamping\n",
+				__func__, copy_size, (unsigned int)ASRC_DMA_BUF_SIZE);
+			copy_size = ASRC_DMA_BUF_SIZE;
+		}
+
+		if (dst_left < copy_size) {
 			memcpy(d, asrc_task->bufout_start, dst_left);
 			dst_left = 0;
 		} else {
-			memcpy(d, asrc_task->bufout_start, asrc_task->status.output_size);
-			d += asrc_task->status.output_size;
-			dst_left -= asrc_task->status.output_size;
+			memcpy(d, asrc_task->bufout_start, copy_size);
+			d += copy_size;
+			dst_left -= copy_size;
 		}
 	}
 
